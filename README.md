@@ -29,19 +29,6 @@ This Ansible module requires the `community.general` collection to be installed,
         http_address: "127.0.0.1:4181"
         redirect_url: https://{{ inventory_hostname }}/oauth2/callback
         email_domains: ["*"]
-        provider: oidc
-        oidc_issuer_url: https://idm.myedu.org
-        skip_oidc_discovery: true
-        login_url: https://idm.myedu.org/idp/profile/oidc/authorize
-        redeem_url: https://idm.myedu.org/idp/profile/oidc/end-session
-        oidc_jwks_url: https://idm.myedu.org/idp/profile/oidc/keyset
-        client_id: myotherapp
-        client_secret: other_secure_hash
-        scope: openid email profile
-        # cookie secret generated with
-        # `python -c 'import os,base64; print(base64.urlsafe_b64encode(os.urandom(32)).decode())'`
-        cookie_secret: g56ymUz4zvUKtVBdFW3rrE7zn_6ul3GNTT1tCjwP3s0==
-        skip_provider_button: true
     ```
     Some configuration values are required and should be provided.
     Please consult [oauth2-proxy documentation](https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview).
@@ -60,8 +47,8 @@ The following example shows a common OpenID Connect (OIDC) configuration to be u
         email_domains: ["*"]
         provider: oidc
         oidc_issuer_url: https://idm.myedu.org
-        client_id: myotherapp
-        client_secret: other_secure_hash
+        client_id: myapp
+        client_secret: secure_hash
         scope: openid email profile
         # cookie secret generated with
         # `python -c 'import os,base64; print(base64.urlsafe_b64encode(os.urandom(32)).decode())'`
